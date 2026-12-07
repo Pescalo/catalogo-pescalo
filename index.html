@@ -155,7 +155,6 @@
   <div id="h-precio"></div>
   <div class="pedido">Para pedirlo, dime:<b id="h-pedido"></b></div>
   <div class="acciones">
-    <a class="btn principal" id="h-wa" href="#" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
     <button class="btn sec" id="h-copiar" type="button">Copiar código y color</button>
   </div>
   <div class="copiado" id="h-copiado" aria-live="polite"></div>
@@ -166,11 +165,10 @@
 /* =====================  CONFIGURACIÓN (lo único que debes cambiar)  =====================
    URL:      la misma "Project URL" de tu sistema, ej: https://abcdefgh.supabase.co  (sin barra al final)
    KEY:      la clave PÚBLICA (anon / publishable). Es la misma que usas en tu sistema. NUNCA pongas la service_role.
-   WHATSAPP: tu número con código de país y sin signos, ej: 584141234567. Si lo dejas vacío, se oculta el botón de WhatsApp. */
+   */
 const CONFIG = {
   URL: "https://awpkrgcavuaoxeuuyocb.supabase.co",
   KEY: "sb_publishable_4aSLRN4wufRPGiQtTxEH7w_5V1CVCX6",
-  WHATSAPP: "",
   REFRESCAR_CADA_SEGUNDOS: 60
 };
 /* ========================================================================================= */
@@ -296,8 +294,6 @@ function llenarHoja(p) {
   $("h-lista").innerHTML = filas.filter((f) => f[1]).map((f) => `<div class="f"><span>${f[0]}</span><span>${f[1]}</span></div>`).join("");
   $("h-pedido").textContent = pedidoTexto(p);
   $("h-copiado").textContent = "";
-  const wa = $("h-wa");
-  if (/^\d{8,15}$/.test(CONFIG.WHATSAPP)) { wa.hidden = false; wa.href = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(`Hola Pescalo 👋 Quiero el señuelo ${p.sku}${p.color ? ", color " + p.color : ""}.`)}`; } else wa.hidden = true;
 }
 function abrirHoja(id) {
   const p = todos.find((x) => x.id === id); if (!p) return;
